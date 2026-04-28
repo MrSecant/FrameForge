@@ -255,6 +255,42 @@ To cancel a running generation, click **Cancel Generation** and submit a new job
 
 ---
 
+## Demo Walkthrough
+
+The following is a representative end-to-end example using CogVideoX 5B.
+
+**Step 1 — Select a model and upload an image**
+
+The left panel lists all available models grouped by family. Each card shows the model's key specs (FPS, frame count, resolution) so you can choose the right tradeoff between quality and speed. In this example, CogVideoX 5B is selected. The input is a personal ID-style photo.
+
+![Step 1 — Model selection and image upload](docs/step1.png)
+
+**Step 2 — Enter a prompt and adjust generation parameters**
+
+After uploading the image, enter a text prompt describing the desired motion. Here the prompt is: *"Generate a video of this person playing the guitar."* Expanding the **Advanced Settings** panel reveals three controls:
+
+- **Inference Steps** — more steps give higher quality at the cost of generation time (default: 50)
+- **Guidance Scale** — higher values make the output follow the prompt more strictly (default: 6)
+- **Seed** — fix a value to reproduce the same result across runs (default: 42)
+
+![Step 2 — Prompt and advanced settings](docs/step2.png)
+
+**Step 3 — Monitor generation progress**
+
+Clicking **Generate Video** submits the job immediately and the right panel switches to the generation view. A progress bar and spinner provide real-time feedback while the model synthesizes frames on the GPU. Generation typically takes several minutes depending on the model and step count.
+
+![Step 3 — Generation in progress]
+
+**Step 4 — View and download the result**
+
+When generation completes, the video plays automatically in the browser. A **Download** button in the bottom-right corner of the player saves the `.mp4` file locally. The prompt and generation time are shown below the player for reference.
+
+In this example, the model successfully animates the static portrait into a video of the person playing guitar — demonstrating the model's ability to synthesize plausible motion from a single image and a short text description.
+
+![Step 4 — Completed video result](docs/step3.png)
+
+---
+
 ## API Reference
 
 | Method | Endpoint | Description |
